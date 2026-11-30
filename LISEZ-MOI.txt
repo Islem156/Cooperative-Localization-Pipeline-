@@ -1,0 +1,3 @@
+Mettre ici les fichiers générés par tools/construire_donnees_dashboard.py :
+  manifest.json
+  <séquence>__noise_<config>.json   (40 fichiers)
