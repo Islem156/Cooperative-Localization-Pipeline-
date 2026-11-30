@@ -131,8 +131,10 @@ button,select{font:inherit;color:inherit}
 .pbtn:hover{color:var(--text-primary);border-color:#334155}
 .pbtn.on{color:var(--accent);border-color:var(--accent)}
 .pbtn.big{min-width:44px;color:var(--accent);border-color:var(--accent);font-size:13px}
-.clock{font-family:var(--mono);font-size:11px;color:var(--text-secondary);min-width:150px;text-align:right}
+.clock{font-family:var(--mono);font-size:11px;color:var(--text-secondary);width:200px;flex:0 0 200px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .clock b{color:var(--text-primary);font-weight:500}
+#t-cur{display:inline-block;min-width:5ch;text-align:right}
+#f-cur{display:inline-block;min-width:11ch;text-align:right}
 
 .main{display:grid;grid-template-columns:268px 1fr 300px;min-height:0}
 .side{background:var(--bg-panel);border-right:1px solid var(--border);overflow-y:auto;min-height:0}
@@ -170,7 +172,9 @@ button,select{font:inherit;color:inherit}
 .ov-tl{top:12px;left:12px;display:flex;flex-direction:column;gap:6px}
 .vtag{display:flex;align-items:center;gap:8px;letter-spacing:.08em}
 .vtag b{font-family:var(--disp);font-size:9.5px;letter-spacing:.2em;color:var(--text-primary)}
-.vtag .st{padding:2px 6px;border:1px solid;font-size:9px;letter-spacing:.12em}
+.vtag .st{padding:2px 6px;border:1px solid;font-size:9px;letter-spacing:.12em;width:236px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vtag{font-variant-numeric:tabular-nums}
+.ov-tl{width:max-content}
 .ov-tr{top:12px;right:12px;display:flex;gap:4px;padding:4px}
 .zb{height:26px;min-width:26px;padding:0 8px;border:1px solid var(--border);background:var(--bg-panel-2);cursor:pointer;font-family:var(--mono);font-size:10px;color:var(--text-secondary)}
 .zb:hover{color:var(--text-primary)}
