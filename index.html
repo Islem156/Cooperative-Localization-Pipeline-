@@ -454,7 +454,7 @@ button,select{font:inherit;color:inherit}
 
 <script>
 /* ═══════════════════════════════ CONFIG ═══════════════════════════════ */
-const DATA_DIR = 'data/';
+let DATA_DIR = 'data/';   // dossier data/ ; si absent, les fichiers sont cherchés à la racine (même dossier que index.html)
 const CSS = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const METHODS = [
   { id:'gnss',  name:'GNSS + IMU',                  sub:'brick 1 · EKF GNSS/IMU',             c:CSS('--gnss'),  dash:[],      w:1.5, src:0 },
@@ -514,10 +514,11 @@ const ints = s => { const a = new Int8Array(s.length); for (let i = 0; i < s.len
 /* ═══════════════════════════════ MANIFEST / LANDING ═══════════════════════════════ */
 async function loadManifest(){
   try {
-    const r = await fetch(DATA_DIR + 'manifest.json', { cache:'no-cache' });
+    let r = await fetch(DATA_DIR + 'manifest.json', { cache:'no-cache' });
+    if (!r.ok) { DATA_DIR = ''; r = await fetch('manifest.json', { cache:'no-cache' }); }
     if (!r.ok) throw new Error(r.status);
     state.manifest = await r.json();
-  } catch (e) { err('Cannot load data/manifest.json — serve the folder over HTTP (GitHub Pages or "python3 -m http.server").'); return; }
+  } catch (e) { err('Cannot load manifest.json — serve the folder over HTTP (GitHub Pages or "python3 -m http.server").'); return; }
   const M = state.manifest, S = M.sequences;
   $('l-status').textContent = `${S.length} configurations`;
   // KPIs computed from the manifest (RMSE of the fused estimate, both vehicles)
