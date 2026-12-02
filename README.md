@@ -11,7 +11,7 @@ Interactive dashboard of an **integrity-guided adaptive stacked EKF** for hetero
 - **Integrity monitor** — every brick is judged *before* it enters the stacked EKF; a faulty brick is excluded (z, H and R shrink).
 - **Shown on the map** — ground truth, the 4 bricks, stacked EKF **without** and **with** integrity monitor.
 
-**Live dashboard:** https://islem156.github.io/Cooperative-Localization-Pipeline/
+**Live dashboard:** https://islem156.github.io/Cooperative-Localization-Pipeline-
 
 ## Content
 | File | Role |
